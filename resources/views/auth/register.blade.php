@@ -34,8 +34,19 @@
         <div class="form-card">
             <h3 style="text-align: center;"> Registrasi </h3>
 
-            <form action="{{ route('register') }}" method="post">
+            <form action="{{ route('register.submit') }}" method="POST">
                 @csrf
+
+                <!-- Pesan Validasi -->
+                @if ($errors->any())
+                <div class="alert alert-danger">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+                @endif
 
                 <!-- Nama  -->
                 <div class="form-group">
@@ -64,7 +75,7 @@
                 <!-- Button -->
                 <div class="button-group">
                     <button type="submit" name="register" class="btn btn-edit"> Registrasi </button>
-                    <a href="login.php" class="btn btn-kembali"> Login </a>
+                    <a href="{{ route('login') }}" class="btn btn-kembali">Login</a>
                 </div>
             </form>
         </div>

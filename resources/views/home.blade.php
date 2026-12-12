@@ -1,8 +1,21 @@
 @extends('layouts.app')
 @section('title', 'Beranda — OurKarya')
 @section('content')
+
 <header class="hero">
     <div class="container">
+
+        @if (session('success'))
+        <div class="container mt-3">
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ session('success') }}
+
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        </div>
+        @endif
+
         <span class="eyebrow">Wadah Apresiasi &amp; Proses Kreatif</span>
         <h1 class="mb-3">Pamerkan <span class="text-primary-custom">karya</span> dan ceritakan prosesnya.</h1>
         <p class="fs-5 mb-4" style="max-width:560px;">Temukan karya terbaik, kenali sang kreator, dan baca kisah di balik pembuatannya di Our Karya.</p>

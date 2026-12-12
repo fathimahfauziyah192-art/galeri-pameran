@@ -26,30 +26,27 @@ class AuthController extends Controller
         ])->onlyInput('email');
     }
 
+
     public function register(Request $request)
     {
-        $data = $_POST;
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8',
+            'konfirmasi_password' => 'required|same:password',
+        ], [
+            'email.unique' => 'Email ini sudah digunakan. Gunakan email lain.',
+            'konfirmasi_password.same' => 'Password dan konfirmasi password tidak cocok.',
+        ]);
 
-        if (isset($data['register'])) {
-            // Mengecek apakah email sudah digunakan
-            if (User::where('email', $data['email'])->exists()) {
-                return back()->withErrors(['error' => 'Email ini sudah digunakan. Gunakan email lain.']);
-            }
-            // Mengecek konfirmasi password
-            if ($data['password'] !== $data['konfirmasi_password']) {
-                return back()->withErrors(['error' => 'Password dan konfirmasi password tidak cocok.']);
-            }
-            // Menyimpan pengguna baru
-            else {
-                User::create([
-                    'name' => $data['name'],
-                    'email' => $data['email'],
-                    'password' => Hash::make($data['password']),
-                ]);
+        User::create([
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+            'password' => Hash::make($validated['password']),
+        ]);
 
-                return redirect('/login')->with('success', 'Registrasi berhasil! Silakan kembali login.');
-            }
-        }
+        return redirect()->route('login')
+            ->with('success', 'Registrasi berhasil! Silakan kembali login.');
     }
 
     public function logout(Request $request)

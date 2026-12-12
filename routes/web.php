@@ -2,6 +2,10 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\KaryaController;
+use App\Http\Controllers\Admin\KaryaController as AdminKaryaController;
+use App\Models\Karya;
 
 // Halaman Login 
 Route::get('/login', function () {
@@ -17,8 +21,7 @@ Route::get('/register', function () {
 })->name('register');
 
 // Proses Registrasi
-Route::post('/register', [AuthController::class, 'register'])->name('register.submit
-');
+Route::post('/register', [AuthController::class, 'register'])->name('register.submit');
 
 // Halaman Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
@@ -116,12 +119,26 @@ Route::get('/', function () use ($sampleKarya, $sampleCerita, $sampleKreator, $s
     ]);
 })->name('home');
 
-Route::get('/karya', function () use ($sampleKarya) {
+Route::get('/karya', function () {
+    $karyaList = Karya::with('user')
+        ->where('status', 'approved')
+        ->latest()
+        ->get();
+
     return view('karya.index', [
-        'kategoriList' => ['Pelukis', 'Seni Visual'],
-        'karyaList' => $sampleKarya,
+        'kategoriList' => ['Lukisan', 'Seni Visual', 'Fotografi', 'Seni Digital'],
+        'karyaList' => $karyaList,
     ]);
 })->name('karya.index');
+
+// Route pengguna yang sudah login 
+Route::middleware(['auth'])->group(function () {
+    Route::get('/karya/create', [KaryaController::class, 'create'])
+        ->name('karya.create');
+
+    Route::post('/karya', [KaryaController::class, 'store'])
+        ->name('karya.store');
+});
 
 Route::get('/karya/{slug}', function (string $slug) use ($sampleKarya, $sampleCerita) {
     $karya = collect($sampleKarya)->firstWhere('slug', $slug) ?? $sampleKarya[0];
@@ -162,8 +179,20 @@ Route::get('/kreator/{username}', function (string $username) use ($sampleKreato
     ]);
 })->name('kreator.show');
 
+// Route untuk halaman admin
+
 Route::middleware(['auth', 'admin'])->group(function () {
-    Route::get('/admin', function () {
-        return view('admin.dashboard');
-    })->name('admin.dashboard');
+    Route::get('/admin', [DashboardController::class, 'index'])
+        ->name('admin.dashboard');
+
+    Route::get('/admin/karya/{id}', [AdminKaryaController::class, 'show'])
+        ->name('admin.karya.show');
+
+    // Menyetujui karya
+    Route::post('/admin/karya/{id}/approve', [AdminKaryaController::class, 'approve'])
+        ->name('admin.karya.approve');
+
+    // Menolak karya
+    Route::post('/admin/karya/{id}/reject', [AdminKaryaController::class, 'reject'])
+        ->name('admin.karya.reject');
 });
