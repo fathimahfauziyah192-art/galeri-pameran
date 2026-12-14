@@ -172,13 +172,14 @@ Route::get('/news', function () use ($sampleNews, $sampleKarya) {
     ]);
 })->name('news.index');
 
-Route::get('/kreator/{user}', function (User $user) {
-    $user->load(['karyas' => function ($query) {
+Route::get('/kreator/{username}', function (string $username) {
+    $kreator = User::where('username', $username)->firstOrFail();
+    $kreator->load(['karyas' => function ($query) {
         $query->where('status', 'approved')->latest();
     }]);
 
     return view('kreator.show', [
-        'kreator' => $user,
+        'kreator' => $kreator,
     ]);
 })->name('kreator.show');
 

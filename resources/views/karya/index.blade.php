@@ -31,7 +31,7 @@
                      <h3 class="card-title">{{ $karya->judul }}</h3>
                      <p class="small flex-grow-1">{{ \Illuminate\Support\Str::words($karya->deskripsi, 22) }}</p>
                      <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                         <a href="{{ route('kreator.show', $karya->user->id) }}" class="small text-slate text-decoration-none">{{ $karya->user->name }}</a>
+                         <a href="{{ route('kreator.show', $karya->user->username) }}" class="small text-slate text-decoration-none">{{ $karya->user->name }}</a>
                          <a href="{{ route('karya.show', $karya->slug) }}" class="card-link-arrow">Detail <i class="bi bi-arrow-right"></i></a>
                      </div>
                  </div>

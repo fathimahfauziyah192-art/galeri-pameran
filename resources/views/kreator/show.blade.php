@@ -22,10 +22,11 @@
                 <div class="col-md-9">
                     <h2 class="mb-1">{{ $kreator->name }}</h2>
                     <p class="text-slate small mb-2">
-                        <i class="bi bi-geo-alt me-1"></i>{{ $kreator->asal }} &nbsp;·&nbsp;
                         <i class="bi bi-envelope me-1"></i>{{ $kreator->email }}
                     </p>
-                    <p class="mb-0">{{ $kreator->bio }}</p>
+                    <p class="mb-0 text-slate">
+                        Kreator di OurKarya
+                    </p>
                 </div>
             </div>
         </div>
@@ -48,18 +49,9 @@
 
         <h3 class="mb-4">Artikel Ruang Cerita</h3>
         <div class="row g-4">
-            @forelse ($kreator->cerita as $cerita)
-            <div class="col-md-6">
-                <div class="card-premium h-100">
-                    <span class="tag-pill">{{ $cerita['topik'] }}</span>
-                    <h4 class="card-title">{{ $cerita['judul'] }}</h4>
-                    <p class="small">{{ $cerita['ringkasan'] }}</p>
-                    <a href="{{ route('cerita.show', $cerita['slug']) }}" class="card-link-arrow">Baca Artikel <i class="bi bi-arrow-right"></i></a>
-                </div>
+            <div class="col-12">
+                <p class="text-slate">Belum ada artikel Ruang Cerita.</p>
             </div>
-            @empty
-            <p class="text-slate">Belum ada artikel Ruang Cerita.</p>
-            @endforelse
         </div>
     </div>
 </section>

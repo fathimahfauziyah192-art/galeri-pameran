@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -39,10 +40,19 @@ class AuthController extends Controller
             'konfirmasi_password.same' => 'Password dan konfirmasi password tidak cocok.',
         ]);
 
+        $username = Str::slug($validated['name']);
+        $slugAwal = $username;
+        $angka = 1;
+
+        while (User::where('username', $username)->exists()) {
+            $username = $slugAwal . '-' . $angka++;
+        }
+
         User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
             'password' => Hash::make($validated['password']),
+            'username' => $username,
         ]);
 
         return redirect()->route('login')
