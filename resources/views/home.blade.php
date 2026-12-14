@@ -38,13 +38,15 @@
         <div class="row g-4">
             @foreach ($karyaUnggulan as $karya)
             <div class="col-md-6 col-lg-4">
-                <a href="{{ route('karya.show', $karya['slug']) }}" class="portfolio-card d-block">
-                    <img src="{{ asset('images/' . $karya['gambar']) }}" alt="{{ $karya['judul'] }}">
+
+                <a href="{{ route('karya.show', $karya->slug) }}" class="portfolio-card d-block">
+                    <img src="{{ asset('storage/' . $karya->gambar) }}" alt="{{ $karya->judul }}">
                     <div class="portfolio-overlay">
-                        <span>{{ $karya['kategori'] }} · {{ $karya['kreator'] }}</span>
-                        <h5>{{ $karya['judul'] }}</h5>
+                        <span>{{ $karya->kategori }} · {{ $karya->user->name }}</span>
+                        <h5>{{ $karya->judul }}</h5>
                     </div>
                 </a>
+
             </div>
             @endforeach
         </div>

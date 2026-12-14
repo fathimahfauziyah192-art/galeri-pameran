@@ -1,6 +1,9 @@
 <!-- Komponen Profil Kreator: nama kreator, daerah asal, email, biografi singkat, kumpulan karya, dan artikel ruang cerita milik si kreator -->
 @extends('layouts.app')
 @section('title', $kreator->name . ' — Profil Kreator')
+@php
+use Illuminate\Support\Facades\Auth;
+@endphp
 
 @section('content')
 <header class="page-header">
@@ -40,6 +43,16 @@
                     <span class="tag-pill">{{ $karya->kategori }}</span>
                     <h4 class="card-title">{{ $karya->judul }}</h4>
                     <a href="{{ route('karya.show', $karya->slug) }}" class="card-link-arrow">Lihat Karya <i class="bi bi-arrow-right"></i></a>
+
+                    @if (Auth::id() === $kreator->id)
+                    <a href="{{ route('karya.edit', $karya->id) }}" class="btn btn-outline-primary btn-sm mt-2">Edit Karya</a>
+
+                    <form action="{{ route('karya.destroy', $karya->id) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="btn btn-outline-danger btn-sm mt-2" onclick="return confirm('Apakah kamu yakin ingin menghapus karya ini?')">Hapus Karya</button>
+                    </form>
+                    @endif
                 </div>
             </div>
             @empty

@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\KaryaController;
@@ -111,9 +112,16 @@ Route::get('/kontak', function () {
     return view('contact');
 })->name('contact');
 
-Route::get('/', function () use ($sampleKarya, $sampleCerita, $sampleKreator, $sampleNews) {
+Route::get('/', function () use ($sampleCerita, $sampleKreator, $sampleNews) {
+
+    $karyaUnggulan = Karya::with('user')
+        ->where('status', 'approved')
+        ->latest()
+        ->take(3)
+        ->get();
+
     return view('home', [
-        'karyaUnggulan' => $sampleKarya,
+        'karyaUnggulan' => $karyaUnggulan,
         'ceritaTerbaru' => $sampleCerita,
         'kreatorPopuler' => array_values($sampleKreator),
         'newsHighlight' => $sampleNews[0],
@@ -139,15 +147,29 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('/karya', [KaryaController::class, 'store'])
         ->name('karya.store');
+
+    // Route untuk mengedit karya
+    Route::get('/karya/{id}/edit', [KaryaController::class, 'edit'])
+        ->name('karya.edit');
+
+    // Route untuk memperbarui karya
+    Route::put('/karya/{id}', [KaryaController::class, 'update'])
+        ->name('karya.update');
+
+    // Route untuk menghapus karya
+    Route::delete('/karya/{id}', [KaryaController::class, 'destroy'])
+        ->name('karya.destroy');
 });
 
-Route::get('/karya/{slug}', function (string $slug) use ($sampleKarya, $sampleCerita) {
-    $karya = collect($sampleKarya)->firstWhere('slug', $slug) ?? $sampleKarya[0];
-    $terkait = collect($sampleCerita)->where('karya_slug', $karya['slug'])->values()->all();
+Route::get('/karya/{slug}', function (string $slug) {
+    $karya = Karya::with('user')
+        ->where('slug', $slug)
+        ->where('status', 'approved')
+        ->firstOrFail();
 
     return view('karya.show', [
         'karya' => $karya,
-        'ceritaTerkait' => $terkait,
+        'ceritaTerkait' => [],
     ]);
 })->name('karya.show');
 
@@ -174,8 +196,13 @@ Route::get('/news', function () use ($sampleNews, $sampleKarya) {
 
 Route::get('/kreator/{username}', function (string $username) {
     $kreator = User::where('username', $username)->firstOrFail();
-    $kreator->load(['karyas' => function ($query) {
-        $query->where('status', 'approved')->latest();
+    $kreator->load(['karyas' => function ($query) use ($kreator) {
+        // jika yang membuka bukan pemilik profil,
+        // hanya menampilkan karya yang sudah disetujui
+        if (Auth::id() !== $kreator->id) {
+            $query->where('status', 'approved');
+        }
+        $query->latest();
     }]);
 
     return view('kreator.show', [

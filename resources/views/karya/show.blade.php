@@ -1,14 +1,14 @@
 <!-- Detail Karya  -->
 @extends('layouts.app')
 
-@section('title', $karya['judul'] . ' — OurKarya')
+@section('title', $karya->judul . ' — OurKarya')
 
 @section('content')
 <header class="page-header">
     <div class="container">
-        <h1 class="mb-2">{{ $karya['judul'] }}</h1>
+        <h1 class="mb-2">{{ $karya->judul }}</h1>
         <div class="breadcrumb-custom">
-            <a href="{{ route('home') }}">Beranda</a> <span>/</span> <a href="{{ route('karya.index') }}">Karya</a> <span>/</span> <span class="active">{{ $karya['judul'] }}</span>
+            <a href="{{ route('home') }}">Beranda</a> <span>/</span> <a href="{{ route('karya.index') }}">Karya</a> <span>/</span> <span class="active">{{ $karya->judul }}</span>
         </div>
     </div>
 </header>
@@ -17,13 +17,14 @@
     <div class="container">
         <div class="row g-5">
             <div class="col-lg-8">
-                <img src="{{ asset('images/' . $karya['gambar']) }}" alt="{{ $karya['judul'] }}" class="rounded-img w-100 mb-4" style="aspect-ratio:16/10; object-fit:cover;">
-                <span class="tag-pill">{{ $karya['kategori'] }}</span>
-                <h2 class="mb-3">Tentang Karya</h2>
-                <p class="mb-4">{{ $karya['deskripsi'] }}</p>
+                <img src="{{ asset('images/' . $karya->gambar) }}" alt="{{ $karya->judul }}" class="rounded-img w-100 mb-4" style="aspect-ratio:16/10; object-fit:cover;">
 
+                <span class="tag-pill">{{ $karya->kategori }}</span>
+
+                <h2 class="mb-3">Tentang Karya</h2>
+                <p class="mb-4">{{ $karya->deskripsi }}</p>
                 <div class="d-flex flex-wrap gap-2 mb-5">
-                    <button type="button" class="btn btn-primary btn-sm-custom"><i class="bi bi-heart me-1"></i> Suka ({{ $karya['likes'] ?? 0 }})</button>
+                    <button type="button" class="btn btn-primary btn-sm-custom"><i class="bi bi-heart me-1"></i> Suka ({{ $karya->likes ?? 0 }})</button>
                     <a href="#komentar" class="btn btn-light-custom btn-sm-custom"><i class="bi bi-chat-dots me-1"></i> Komentar</a>
                     <button type="button" class="btn btn-light-custom btn-sm-custom text-danger" data-bs-toggle="modal" data-bs-target="#modalLapor"><i class="bi bi-flag me-1"></i> Laporkan</button>
                 </div>
@@ -42,9 +43,9 @@
             <div class="col-lg-4">
                 <div class="widget mb-4">
                     <h5>Kreator</h5>
-                    <p class="fw-bold text-navy mb-1">{{ $karya['kreator'] }}</p>
-                    <p class="small text-slate mb-3">{{ $karya['asal_kreator'] ?? 'Indonesia' }}</p>
-                    <a href="{{ route('kreator.show', $karya['kreator_username']) }}" class="btn btn-light-custom btn-sm-custom w-100">Lihat Profil Kreator</a>
+                    <p class="fw-bold text-navy mb-1">{{ $karya->user->name }}</p>
+                    <p class="small text-slate mb-3">{{ $karya->user->email }}</p>
+                    <a href="{{ route('kreator.show', $karya->user->username) }}" class="btn btn-light-custom btn-sm-custom w-100">Lihat Profil Kreator</a>
                 </div>
 
                 <div class="widget">
