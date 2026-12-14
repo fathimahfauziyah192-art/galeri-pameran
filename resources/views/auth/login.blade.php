@@ -51,7 +51,7 @@
                 <!-- Button -->
                 <div class="button-group">
                     <button type="submit" name="login" class="btn btn-edit"> Login </button>
-                    <a href="registrasi.php" class="btn btn-kembali"> Registrasi </a>
+                    <a href="{{ route('register') }}" class="btn btn-kembali"> Registrasi </a>
                 </div>
             </form>
         </div>

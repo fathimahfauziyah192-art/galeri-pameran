@@ -24,15 +24,15 @@
 
          <div class="row g-4">
              @foreach ($karyaList as $karya)
-             <div class="col-md-6 col-lg-4" data-category="{{ \Illuminate\Support\Str::slug($karya['kategori']) }}">
+             <div class="col-md-6 col-lg-4" data-category="{{ \Illuminate\Support\Str::slug($karya->kategori) }}">
                  <div class="card-premium h-100 d-flex flex-column">
-                     <img src="{{ asset('images/' . $karya['gambar']) }}" alt="{{ $karya['judul'] }}" class="rounded-img mb-3" style="aspect-ratio:4/3; object-fit:cover;">
-                     <span class="tag-pill">{{ $karya['kategori'] }}</span>
-                     <h3 class="card-title">{{ $karya['judul'] }}</h3>
-                     <p class="small flex-grow-1">{{ \Illuminate\Support\Str::words($karya['deskripsi'], 22) }}</p>
+                     <img src="{{ asset('images/' . $karya->gambar) }}" alt="{{ $karya->judul }}" class="rounded-img mb-3" style="aspect-ratio:4/3; object-fit:cover;">
+                     <span class="tag-pill">{{ $karya->kategori }}</span>
+                     <h3 class="card-title">{{ $karya->judul }}</h3>
+                     <p class="small flex-grow-1">{{ \Illuminate\Support\Str::words($karya->deskripsi, 22) }}</p>
                      <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                         <a href="{{ route('kreator.show', $karya['kreator_username']) }}" class="small text-slate text-decoration-none">{{ $karya['kreator'] }}</a>
-                         <a href="{{ route('karya.show', $karya['slug']) }}" class="card-link-arrow">Detail <i class="bi bi-arrow-right"></i></a>
+                         <a href="{{ route('kreator.show', $karya->user->id) }}" class="small text-slate text-decoration-none">{{ $karya->user->name }}</a>
+                         <a href="{{ route('karya.show', $karya->slug) }}" class="card-link-arrow">Detail <i class="bi bi-arrow-right"></i></a>
                      </div>
                  </div>
              </div>

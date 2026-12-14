@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\KaryaController;
 use App\Http\Controllers\Admin\KaryaController as AdminKaryaController;
 use App\Models\Karya;
+use App\Models\User;
 
 // Halaman Login 
 Route::get('/login', function () {
@@ -171,11 +172,13 @@ Route::get('/news', function () use ($sampleNews, $sampleKarya) {
     ]);
 })->name('news.index');
 
-Route::get('/kreator/{username}', function (string $username) use ($sampleKreator) {
-    $kreator = $sampleKreator[$username] ?? reset($sampleKreator);
+Route::get('/kreator/{user}', function (User $user) {
+    $user->load(['karyas' => function ($query) {
+        $query->where('status', 'approved')->latest();
+    }]);
 
     return view('kreator.show', [
-        'kreator' => $kreator,
+        'kreator' => $user,
     ]);
 })->name('kreator.show');
 

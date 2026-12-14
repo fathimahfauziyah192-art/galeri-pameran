@@ -51,13 +51,15 @@
                 <!-- Nama  -->
                 <div class="form-group">
                     <label for="name">Nama</label>
-                    <input type="text" name="name" placeholder="Masukkan nama" required>
+                    <input type="text" name="name" placeholder="Masukkan nama"
+                        value="{{ old('name') }}" required>
                 </div>
 
                 <!-- Email -->
                 <div class="form-group">
                     <label for="email">Email</label>
-                    <input type="email" name="email" placeholder="Masukkan email" required>
+                    <input type="email" name="email" placeholder="Masukkan email"
+                        value="{{ old('email') }}" required>
                 </div>
 
                 <!-- Password -->
